@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty vertex type has no encoding vertex and the singleton graph fails the incident-edge premise.",
+      "clause": "graph-domain",
+      "conclusion": "Under these two premises the goal is existence of a perfect strategy for that very graph and encoding vertex.",
+      "definitions": "Fintype supplies finiteness and SimpleGraph supplies symmetric irreflexive adjacency. The finite decidability instances support classical finite graph data.",
+      "dependencies": "Uses the finite type and SimpleGraph definitions from Mathlib. No additional restrictions on distance, degree or code family appear.",
+      "hypotheses": "Connectedness is an explicit implication premise and incidence is existence of a neighbour of the encoding vertex as required in Section 4 footnote 2.",
+      "nonvacuity": "A two-vertex graph with one edge and either designated endpoint satisfies both explicit graph premises.",
+      "quantifiers": "Universally quantify over the finite vertex type, the simple graph on it, and the chosen encoding vertex.",
+      "scope_and_credit": "Matches Section 6 page 10 of Goodenough, Landahl, Lee, Russo and Thompson, with the valid encoding vertex condition on page 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The encoding coordinate of a physical string is immaterial and may be extended arbitrarily. Its true stabilizer letter is separately checked by genProduct.",
+      "clause": "physical-vertices",
+      "conclusion": "A single encoding vertex represents one logical qubit, and the restricted progenitor stabilizers describe its logical operators.",
+      "definitions": "Section 4 partitions the progenitor graph into the encoding qubit and physical vertices. The function P carries letters on V and is evaluated as a physical string by ignoring e.",
+      "dependencies": "Uses the finite subset representation and the restriction of graph-state stabilizers, together with the encoding incidence premise.",
+      "hypotheses": "The valid encoding condition excludes an isolated encoding vertex. No independent code dimension or distance constraint is needed for this graph-code definition.",
+      "nonvacuity": "Incidence implies a physical vertex exists because SimpleGraph adjacency is irreflexive, so the encoded problem has at least one physical qubit.",
+      "quantifiers": "The graph has one designated vertex e, and all other vertices are the physical positions quantified over by w.",
+      "scope_and_credit": "The graph-code interpretation follows the opening of Section 4 on page 7. General stabilizer-code equivalence via local Clifford rotations is background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity remains available as a stabilizer letter and as the letter at a successful vertex, while measurement axes must be nonidentity.",
+      "clause": "pauli-model",
+      "conclusion": "The model identifies observables by projective Pauli letters and later defines success or failure through the substring criterion.",
+      "definitions": "The four pairs encode I=(0,0), X=(1,0), Z=(0,1), and Y=(1,1) up to phase. The separate axis_ne field excludes I as a measurement axis.",
+      "dependencies": "Depends on the Pauli quotient and binary success/failure interpretation in Sections 1–3, and the later LogicalFailure definition.",
+      "hypotheses": "The paper restricts physical failures to paired identical Pauli measurements and fusion failure is the sole error source in the stated model.",
+      "nonvacuity": "The three nonidentity Boolean pairs exist for every physical vertex, so the permitted failure choices are populated.",
+      "quantifiers": "Each letter has two Boolean bits and each strategy chooses a letter for every physical position and outcome.",
+      "scope_and_credit": "Matches page 1 failure measurements, page 2 noiseless lossless scope, and page 4 projective Pauli notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For U empty both bits are false. For a singleton U the X bit is at the selected vertex and the Z bits lie exactly at its neighbours.",
+      "clause": "generators",
+      "conclusion": "This expression is the letter of the product of all canonical generators indexed by U as specified by the graph-state formula.",
+      "definitions": "The X bit indicates membership of w in U and the Z bit records the parity of adjacent indices in U, by multiplying the generator formula up to phase.",
+      "dependencies": "Uses Mathlib Finset.filter, membership, Odd, and SimpleGraph.Adj. Pauli phases have been quotiented out.",
+      "hypotheses": "Graph adjacency is symmetric and irreflexive and each generator is selected at most once, reflecting order two modulo phase.",
+      "nonvacuity": "Singleton subsets produce the stated generators, and on a valid graph the generator indexed by e has a nonidentity restriction to its neighbours.",
+      "quantifiers": "For every vertex w and every finite subset U of generator indices, genProduct gives the local Pauli letter.",
+      "scope_and_credit": "The canonical graph-state generators appear in Section 2 page 4. This is their binary representation in the frozen Lean model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product cannot witness nontriviality. The dummy value P e has no mathematical effect on the represented physical operator.",
+      "clause": "logical-operators",
+      "conclusion": "IsNontrivialLogical is defined exactly by this existential representation and the nonidentity encoding condition.",
+      "definitions": "Products are indexed by finite subsets U, and nontriviality means that the encoding letter of the full stabilizer differs from the identity.",
+      "dependencies": "Uses genProduct and pauliI, and the identification of progenitor-state stabilizers with code logical operators in Section 4.",
+      "hypotheses": "All physical coordinates are restricted from the same product. The generator subset is allowed to contain the encoding vertex.",
+      "nonvacuity": "By incidence, U={e} yields the logical X representative consisting of Z on the nonempty neighbour set, with encoding letter X.",
+      "quantifiers": "For a proposed physical letter function P, there exists a subset U and all physical coordinates w must agree with its stabilizer product.",
+      "scope_and_credit": "Matches Section 2 page 4 for products and Section 4 page 7 for encoding versus physical factors, supported also by the discussion of minimal logical operators on page 8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first physical vertex has an empty past and therefore its axis is constant across outcomes. The extra encoding-vertex axis can be extended by a constant nonidentity letter.",
+      "clause": "causal-strategy",
+      "conclusion": "The strategy is a deterministic policy choosing X, Y or Z from the previous success or failure bits. The rank order is chosen before any outcome.",
+      "definitions": "Injective integer ranks on the finite physical set represent a fixed total order. Equality on earlier physical outcomes forces equality of the chosen axis.",
+      "dependencies": "Uses the four Pauli letters, integer order, and complete Boolean outcome functions. Causality makes full-outcome function notation equivalent to using histories.",
+      "hypotheses": "axis_ne requires a nonidentity Pauli, and causality excludes information from the current or later attempts and the encoding coordinate.",
+      "nonvacuity": "Every finite physical set can be enumerated by distinct integer ranks, and a constant X axis gives a causal policy.",
+      "quantifiers": "A single strategy supplies one rank function and an axis function for every vertex and outcome. The causal equality is universal over pairs of outcomes.",
+      "scope_and_credit": "Section 1 page 2 defines adaptivity by sequential attempts and changing axes after success/failure outcomes. The fixed-order construction proves the Section 6 conjecture with this permissible strategy class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If every vertex succeeds, the substring conditions require identity on every physical coordinate. If none succeeds, the tests allow the chosen axis or identity at every coordinate.",
+      "clause": "logical-failure",
+      "conclusion": "The existential failure witness is precisely membership in the substring set of the failure-axis string restricted to W, giving the iff of Proposition 3.1.",
+      "definitions": "The failed set W is the set of physical vertices with Boolean outcome false. The realized axes are replaced by identity on its complement, and substrings replace additional letters by identity.",
+      "dependencies": "Depends on IsNontrivialLogical, pauliI, and S.axis. Proposition 3.1 page 6 supplies the mathematical identification with logical fusion failure.",
+      "hypotheses": "The model is noiseless and lossless, and S chooses its axes causally, so each outcome determines the axes for its realized sequence.",
+      "nonvacuity": "There are Boolean outcome functions with one failure or success as appropriate to the finite physical set, and the failure test allows a nontrivial witness exactly when its local letters match.",
+      "quantifiers": "For a fixed strategy and full outcome, failure is existence of a nontrivial logical operator satisfying the local tests at every physical vertex.",
+      "scope_and_credit": "The source authors prove the failure criterion in Section 3. The target applies it outcome by outcome to the axes realized by a causal strategy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-failed outcome is outside the antecedent, as expected from the perfect-strategy definition. Exactly one success and multiple successes are both included.",
+      "clause": "perfect-strategy",
+      "conclusion": "Every outcome with one or more successful physical fusions avoids logical failure. Together with the causal strategy clause this is perfect adaptive fusion.",
+      "definitions": "A success is o w=true at a physical vertex w distinct from e, and logical success is the negation of the existential logical-failure witness.",
+      "dependencies": "Uses AdaptiveStrategy and LogicalFailure, the Section 1 definition of perfection, and the failure criterion established in Proposition 3.1.",
+      "hypotheses": "The enclosing target assumes a finite connected simple graph with a valid encoding vertex. Here the outcome premise requires at least one physical success.",
+      "nonvacuity": "Since e has a neighbour, there is an outcome with exactly one successful physical vertex, and the universal claim must handle it.",
+      "quantifiers": "There exists one strategy S, chosen independently of the complete outcome, and the implication holds for every Boolean outcome function.",
+      "scope_and_credit": "Matches Section 1 page 2 and Section 6 page 10. The five-qubit example is prior work in Section 5 and the general assertion is the authors’ conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a6d7d1886b4d5f202d1736a30b1562955bf45fe523d5653121a046b9a1279aa6",
+  "repository": "lean4human/L4H-20261210-090123-A2BD-GoodenoughLandahlConnectedProgenitorAdaptiveFusion",
+  "reviewer_operation": "site-review-8WByWU28RZR7q69DFqTMvYkT7p-WbSFcEBOeojDy9rE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the accepted decoded bilingual publication content and the frozen README and Target against arXiv:2609.02559v2, pages 1–4, 6–8 and 10. The graph domain, encoding incidence, physical-vertex restriction, Pauli model, generator products, logical-operator definition, causal policy, failure criterion and perfection condition are all covered by the clauses. The universal graph quantifier and existential strategy followed by universal outcomes retain the direction of the conjecture. The original paper gives a special adaptive example and poses the general conjecture. The fixed-order policy is an admissible witness to the authors’ adaptive existence claim. The fixed TrureTuring declaration matches this precise outcome-wise graph-code scope. The other research questions from the same paper are independently located in the accompanying evidence.",
+  "source_digest": "a907b1032cab62bea24baecec42e730707db84c902973addfb4135b83d73d214",
+  "target_id": "proposition"
+}
