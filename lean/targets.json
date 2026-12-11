@@ -24,6 +24,30 @@
           "value": "前身图的连通性保证只需一次物理融合成功。这将论文中五量子比特码的自适应实例推广到所述模型中的所有连通前身图图码。"
         }
       },
+      "review": {
+        "boundary_cases": "The incidence premise excludes isolated encoding vertices and the empty physical set. All failed outcomes impose no obligation. One successful physical fusion is sufficient by the stated implication. Dummy encoding coordinates are ignored in physical tests.",
+        "correspondence": {
+          "conclusion": "There exists a fixed-order causal strategy of nonidentity Pauli axes such that every outcome with at least one successful physical fusion avoids logical failure.",
+          "correspondence": "The frozen README clauses and Lean fragments are matched verbatim, and the accepted English and Chinese display statements represent the same mathematical inputs and conclusion. The fixed-order formulation is a sufficient admissible strategy class for the conjecture.",
+          "definitions": "Pauli letters are Boolean pairs modulo phase, genProduct is membership and neighbourhood parity, IsNontrivialLogical restricts those products and tests the encoding letter, and AdaptiveStrategy gives a fixed rank order and causal choices.",
+          "hypotheses": "Universal finite simple connected progenitor graphs with one designated encoding vertex incident to an edge, in the noiseless lossless model of one logical qubit.",
+          "reviewer": "site-review-8WByWU28RZR7q69DFqTMvYkT7p-WbSFcEBOeojDy9rE",
+          "scope": "Section 6 connected-progenitor conjecture is treated affirmatively. Other discussion questions about random higher-k codes, noise and loss, and complexity are independent. Section 4 supplies the graph-code model.",
+          "source_statement": "The exact question is the connected-progenitor adaptive conjecture in Section 6, page 10, with valid encoding vertices from Section 4 footnote 2 and perfection as defined in Section 1 page 2."
+        },
+        "dependencies": "The target imports Mathlib only and expresses graph-code semantics through the definitions and failure criterion of Sections 1–4. The proof candidate cites the pinned upstream theorem whose claim has the identical quantifiers and definitions.",
+        "domains": "V is any finite small vertex type with decidable equality and adjacency. The physical vertices are those distinct from the single encoding vertex. Outcomes are Boolean functions, letters are Boolean pairs and subsets use Finset.",
+        "evidence": {
+          "audit_sha256": "6a7ec1924f58a9259df6d13cfe900f0bf352061778fb17f6bf3b517275deddaf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a6d7d1886b4d5f202d1736a30b1562955bf45fe523d5653121a046b9a1279aa6"
+        },
+        "nonvacuity": "A two-vertex connected simple graph with one edge meets the premises. Its single physical vertex admits an outcome with true, so the conclusion requires an actual strategy and a genuine success guarantee.",
+        "preparer": "site-publication-69a426c24cde353e9ec54058112e4bf2021c6aca",
+        "reviewer": "site-review-8WByWU28RZR7q69DFqTMvYkT7p-WbSFcEBOeojDy9rE",
+        "source_sha256": "a907b1032cab62bea24baecec42e730707db84c902973addfb4135b83d73d214",
+        "target_digest": "92cf95015855313c418415157bed8d6c339711a52d2c24bbcd9e791f35f56baa"
+      },
       "source": {
         "authors": [
           "Kenneth Goodenough",
@@ -38,7 +62,7 @@
         "revision": "69a426c24cde353e9ec54058112e4bf2021c6aca",
         "sha256": "a907b1032cab62bea24baecec42e730707db84c902973addfb4135b83d73d214"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "92cf95015855313c418415157bed8d6c339711a52d2c24bbcd9e791f35f56baa"
     }
   }

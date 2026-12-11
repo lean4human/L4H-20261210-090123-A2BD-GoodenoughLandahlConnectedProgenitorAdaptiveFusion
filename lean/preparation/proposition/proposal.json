@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite connected simple graph with a distinguished encoding vertex $e$ incident to at least one edge.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (e : V),\n    G.Connected → (∃ w, G.Adj e w) → ConnectedProgenitorFusion.HasPerfectAdaptiveStrategy G e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Regard $G$ as the progenitor graph of a graph code whose physical qubits are indexed by $V\\setminus\\{e\\}$ and which encodes one logical qubit.",
+      "id": "physical-vertices",
+      "lean_fragment": "∃ U : Finset V, (∀ w, w ≠ e → P w = ConnectedProgenitorFusion.genProduct G U w) ∧\n    ConnectedProgenitorFusion.genProduct G U e ≠ ConnectedProgenitorFusion.pauliI",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work in the noiseless, lossless model. A failed physical fusion measures both corresponding qubits in the chosen Pauli basis. Write $I$ for the identity and ignore Pauli phases.",
+      "id": "pauli-model",
+      "lean_fragment": "abbrev ConnectedProgenitorFusion.Pauli := Bool × Bool\n\ndef ConnectedProgenitorFusion.pauliI : ConnectedProgenitorFusion.Pauli := (false, false)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $u\\in V$, the canonical graph-state stabilizer generator is $\\Gamma_u=X_u\\prod_{w\\in N_G(u)}Z_w$.",
+      "id": "generators",
+      "lean_fragment": "(decide (w ∈ U), decide (Odd (U.filter (G.Adj w)).card))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nontrivial logical operator is the restriction to $V\\setminus\\{e\\}$ of a product $\\Gamma_U=\\prod_{u\\in U}\\Gamma_u$, with $U\\subseteq V$ and a nonidentity letter at $e$.",
+      "id": "logical-operators",
+      "lean_fragment": "∃ U : Finset V, (∀ w, w ≠ e → P w = ConnectedProgenitorFusion.genProduct G U w) ∧\n    ConnectedProgenitorFusion.genProduct G U e ≠ ConnectedProgenitorFusion.pauliI",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a strategy fixes an order of the physical vertices and chooses a Pauli failure axis $X$, $Y$, or $Z$ at each vertex using only the success or failure outcomes of earlier attempts.",
+      "id": "causal-strategy",
+      "lean_fragment": "rank : V → ℤ\n  rank_inj : ∀ a b, a ≠ e → b ≠ e → rank a = rank b → a = b\n  axis : V → (V → Bool) → ConnectedProgenitorFusion.Pauli\n  axis_ne : ∀ w o, axis w o ≠ ConnectedProgenitorFusion.pauliI\n  causal : ∀ w (o o' : V → Bool), (∀ u, u ≠ e → rank u < rank w → o u = o' u) →\n    axis w o = axis w o'",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a given outcome, Proposition 3.1 says that logical failure occurs exactly when some nontrivial logical operator is a substring of the realized failure-axis string. Equivalently, its letter at each failed vertex is $I$ or that vertex's chosen axis, and its letter at each successful vertex is $I$.",
+      "id": "logical-failure",
+      "lean_fragment": "∃ P : V → ConnectedProgenitorFusion.Pauli,\n    ConnectedProgenitorFusion.IsNontrivialLogical G e P ∧\n      ∀ w, w ≠ e →\n        (o w = false → P w = ConnectedProgenitorFusion.pauliI ∨ P w = S.axis w o) ∧\n        (o w = true → P w = ConnectedProgenitorFusion.pauliI)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It must give a successful logical fusion for every outcome in which at least one physical fusion succeeds.",
+      "id": "perfect-strategy",
+      "lean_fragment": "∃ S : ConnectedProgenitorFusion.AdaptiveStrategy e, ∀ o : V → Bool,\n    (∃ w, w ≠ e ∧ o w = true) → ¬ ConnectedProgenitorFusion.LogicalFailure G e S o",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-69a426c24cde353e9ec54058112e4bf2021c6aca",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conjecture using finite simple graphs, projective Pauli letters, graph-state stabilizer products, causal failure axes and the logical-failure criterion of Proposition 3.1.",
+      "credit": "Kenneth Goodenough, Andrew Landahl, Joon Lee, Antonio Russo and Kevin Thompson pose the conjecture in arXiv:2609.02559v2, Section 6, page 10. The general affirmative Lean result is registered to the TrureTuring contributors at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Perfect adaptive fusion routes one logical qubit through any successful physical fusion. The paper asks whether connected progenitor graphs guarantee this optimal outcome-wise behaviour in the noiseless lossless model.",
+      "statement": "Let $G=(V,E)$ be a finite connected simple graph with a distinguished encoding vertex $e$ incident to at least one edge. Regard $G$ as the progenitor graph of a graph code whose physical qubits are indexed by $V\\setminus\\{e\\}$ and which encodes one logical qubit. Prove that this code admits a perfect adaptive fusion strategy. Such a strategy fixes an order of the physical vertices and chooses a Pauli failure axis $X$, $Y$, or $Z$ at each vertex using only the success or failure outcomes of earlier attempts. It must give a successful logical fusion for every outcome in which at least one physical fusion succeeds.",
+      "title": "Perfect adaptive fusion for graph codes with connected progenitor graphs"
+    },
+    "zh": {
+      "contribution": "冻结命题以有限简单图、忽略相位的泡利字母、图态稳定子乘积、具有因果性的失败轴选择及命题 3.1 的逻辑失败判据刻画原猜想。",
+      "credit": "猜想由 Kenneth Goodenough、Andrew Landahl、Joon Lee、Antonio Russo 和 Kevin Thompson 在 arXiv:2609.02559v2 第 6 节第 10 页提出。一般情形的肯定 Lean 解答归于 TrureTuring 贡献者，固定提交为 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "完美自适应融合要求任意一次物理融合成功即可保证逻辑融合成功。论文询问在无噪声、无损失条件下，前身图连通是否普遍保证这一最优性质。",
+      "statement": "设 $G=(V,E)$ 为有限连通简单图，指定一个至少关联一条边的编码顶点 $e$。以 $G$ 为前身图构造编码一个逻辑量子比特的图码，其物理量子比特由 $V\\setminus\\{e\\}$ 标记。证明该图码存在完美自适应融合策略。策略预先固定物理顶点的融合顺序，并仅根据此前各次尝试的成败，为当前顶点选择泡利失败轴 $X$、$Y$ 或 $Z$。只要至少一次物理融合成功，策略就必须保证逻辑融合成功。",
+      "title": "连通前身图的图码具有完美自适应融合策略"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-090123-A2BD-GoodenoughLandahlConnectedProgenitorAdaptiveFusion",
+  "review_scope": {
+    "boundary_cases": "The incidence premise excludes isolated encoding vertices and the empty physical set. All failed outcomes impose no obligation. One successful physical fusion is sufficient by the stated implication. Dummy encoding coordinates are ignored in physical tests.",
+    "correspondence": {
+      "conclusion": "There exists a fixed-order causal strategy of nonidentity Pauli axes such that every outcome with at least one successful physical fusion avoids logical failure.",
+      "correspondence": "The frozen README clauses and Lean fragments are matched verbatim, and the accepted English and Chinese display statements represent the same mathematical inputs and conclusion. The fixed-order formulation is a sufficient admissible strategy class for the conjecture.",
+      "definitions": "Pauli letters are Boolean pairs modulo phase, genProduct is membership and neighbourhood parity, IsNontrivialLogical restricts those products and tests the encoding letter, and AdaptiveStrategy gives a fixed rank order and causal choices.",
+      "hypotheses": "Universal finite simple connected progenitor graphs with one designated encoding vertex incident to an edge, in the noiseless lossless model of one logical qubit.",
+      "reviewer": "site-review-8WByWU28RZR7q69DFqTMvYkT7p-WbSFcEBOeojDy9rE",
+      "scope": "Section 6 connected-progenitor conjecture is treated affirmatively. Other discussion questions about random higher-k codes, noise and loss, and complexity are independent. Section 4 supplies the graph-code model.",
+      "source_statement": "The exact question is the connected-progenitor adaptive conjecture in Section 6, page 10, with valid encoding vertices from Section 4 footnote 2 and perfection as defined in Section 1 page 2."
+    },
+    "dependencies": "The target imports Mathlib only and expresses graph-code semantics through the definitions and failure criterion of Sections 1–4. The proof candidate cites the pinned upstream theorem whose claim has the identical quantifiers and definitions.",
+    "domains": "V is any finite small vertex type with decidable equality and adjacency. The physical vertices are those distinct from the single encoding vertex. Outcomes are Boolean functions, letters are Boolean pairs and subsets use Finset.",
+    "nonvacuity": "A two-vertex connected simple graph with one edge meets the premises. Its single physical vertex admits an outcome with true, so the conclusion requires an actual strategy and a genuine success guarantee.",
+    "preparer": "site-publication-69a426c24cde353e9ec54058112e4bf2021c6aca",
+    "reviewer": "site-review-8WByWU28RZR7q69DFqTMvYkT7p-WbSFcEBOeojDy9rE",
+    "source_sha256": "a907b1032cab62bea24baecec42e730707db84c902973addfb4135b83d73d214",
+    "target_digest": "92cf95015855313c418415157bed8d6c339711a52d2c24bbcd9e791f35f56baa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kenneth Goodenough",
+      "Andrew Landahl",
+      "Joon Lee",
+      "Antonio Russo",
+      "Kevin Thompson"
+    ],
+    "locator": "arXiv:2609.02559v2, §6, Discussion, paragraph beginning “Early on in this project”, final two lines, p. 10. “So, a natural conjecture and direction of future work is that all [[n, 1, d]] codes with connected progenitor graphs have perfect adaptive strategies.”",
+    "path": "README.md",
+    "prior_credit": "Goodenough, Landahl, Lee, Russo, and Thompson report a perfect adaptive strategy for a connected five-qubit example in §5, p. 10. The TrureTuring contributors prove the general connected-progenitor conjecture in ConnectedProgenitorPerfectAdaptiveFusion.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "69a426c24cde353e9ec54058112e4bf2021c6aca",
+    "sha256": "a907b1032cab62bea24baecec42e730707db84c902973addfb4135b83d73d214"
+  },
+  "source_digest": "a907b1032cab62bea24baecec42e730707db84c902973addfb4135b83d73d214",
+  "sources": {
+    "README.md": {
+      "sha256": "a907b1032cab62bea24baecec42e730707db84c902973addfb4135b83d73d214"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A Pauli letter up to phase, given by its X and Z bits. -/\nabbrev ConnectedProgenitorFusion.Pauli := Bool × Bool\n\ndef ConnectedProgenitorFusion.pauliI : ConnectedProgenitorFusion.Pauli := (false, false)\n\n/-- The letter at `w` in the product of canonical graph-state generators indexed by `U`. -/\ndef ConnectedProgenitorFusion.genProduct {V : Type} [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (U : Finset V) (w : V) :\n    ConnectedProgenitorFusion.Pauli :=\n  (decide (w ∈ U), decide (Odd (U.filter (G.Adj w)).card))\n\n/-- A graph-state stabilizer with a nonidentity letter at `e` restricts to a\nnontrivial logical operator on the physical vertices. -/\ndef ConnectedProgenitorFusion.IsNontrivialLogical {V : Type} [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (e : V)\n    (P : V → ConnectedProgenitorFusion.Pauli) : Prop :=\n  ∃ U : Finset V, (∀ w, w ≠ e → P w = ConnectedProgenitorFusion.genProduct G U w) ∧\n    ConnectedProgenitorFusion.genProduct G U e ≠ ConnectedProgenitorFusion.pauliI\n\n/-- The rank fixes the order of physical fusions. The axis at a physical vertex\ndepends only on success or failure at earlier physical vertices. -/\nstructure ConnectedProgenitorFusion.AdaptiveStrategy {V : Type} (e : V) where\n  rank : V → ℤ\n  rank_inj : ∀ a b, a ≠ e → b ≠ e → rank a = rank b → a = b\n  axis : V → (V → Bool) → ConnectedProgenitorFusion.Pauli\n  axis_ne : ∀ w o, axis w o ≠ ConnectedProgenitorFusion.pauliI\n  causal : ∀ w (o o' : V → Bool), (∀ u, u ≠ e → rank u < rank w → o u = o' u) →\n    axis w o = axis w o'\n\n/-- Logical failure occurs when a nontrivial logical operator is a substring\nof the failure axes realized on the failed physical vertices. -/\ndef ConnectedProgenitorFusion.LogicalFailure {V : Type} [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (e : V)\n    (S : ConnectedProgenitorFusion.AdaptiveStrategy e) (o : V → Bool) : Prop :=\n  ∃ P : V → ConnectedProgenitorFusion.Pauli,\n    ConnectedProgenitorFusion.IsNontrivialLogical G e P ∧\n      ∀ w, w ≠ e →\n        (o w = false → P w = ConnectedProgenitorFusion.pauliI ∨ P w = S.axis w o) ∧\n        (o w = true → P w = ConnectedProgenitorFusion.pauliI)\n\ndef ConnectedProgenitorFusion.HasPerfectAdaptiveStrategy {V : Type} [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (e : V) : Prop :=\n  ∃ S : ConnectedProgenitorFusion.AdaptiveStrategy e, ∀ o : V → Bool,\n    (∃ w, w ≠ e ∧ o w = true) → ¬ ConnectedProgenitorFusion.LogicalFailure G e S o\n\n/-- Finite connected progenitor graphs with a valid encoding vertex support perfect adaptive fusion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (e : V),\n    G.Connected → (∃ w, G.Adj e w) → ConnectedProgenitorFusion.HasPerfectAdaptiveStrategy G e\n",
+    "state": "preparing",
+    "target_digest": "92cf95015855313c418415157bed8d6c339711a52d2c24bbcd9e791f35f56baa"
+  },
+  "target_id": "proposition"
+}
